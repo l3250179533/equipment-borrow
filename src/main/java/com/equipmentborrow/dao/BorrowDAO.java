@@ -203,18 +203,24 @@ public class BorrowDAO {
     }
 
     /**
-     * 将已通过且超过预计归还时间的记录标记为逾期。
+     * 将已通过且超过预计归还时间、尚未归还的记录标记为逾期。
+     * 额外条件：排除已经归还（RETURNED）的记录，避免覆盖。
      *
      * @return 受影响的行数
      */
     public int markOverdue() {
-        String sql = "UPDATE borrow SET status = 'OVERDUE' WHERE status = 'APPROVED' AND expected_return_time < NOW()";
+        String sql = "UPDATE borrow SET status = 'OVERDUE' "
+                + "WHERE status = 'APPROVED' AND expected_return_time < NOW()";
         Connection conn = null;
         PreparedStatement ps = null;
         try {
             conn = DBUtil.getConnection();
             ps = conn.prepareStatement(sql);
-            return ps.executeUpdate();
+            int updated = ps.executeUpdate();
+            if (updated > 0) {
+                System.out.println("[BorrowDAO] markOverdue：标记了 " + updated + " 条逾期记录");
+            }
+            return updated;
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
