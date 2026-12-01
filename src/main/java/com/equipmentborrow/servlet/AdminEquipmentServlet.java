@@ -54,12 +54,35 @@ public class AdminEquipmentServlet extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         req.setCharacterEncoding("UTF-8");
 
+        // 基础参数校验，防止空值 / 非法 stock
+        String name = req.getParameter("name");
+        String code = req.getParameter("code");
+        String stockStr = req.getParameter("stock");
+
+        if (name == null || name.trim().isEmpty()) {
+            req.setAttribute("error", "设备名称不能为空");
+            req.getRequestDispatcher("/admin/equipmentForm.jsp").forward(req, resp);
+            return;
+        }
+        if (code == null || code.trim().isEmpty()) {
+            req.setAttribute("error", "设备编号不能为空");
+            req.getRequestDispatcher("/admin/equipmentForm.jsp").forward(req, resp);
+            return;
+        }
+        int stock;
+        try {
+            stock = Integer.parseInt(stockStr);
+            if (stock < 0) stock = 0; // 负数库存兜底为 0
+        } catch (NumberFormatException e) {
+            stock = 0;
+        }
+
         String idStr = req.getParameter("id");
         Equipment eq = new Equipment();
-        eq.setName(req.getParameter("name"));
-        eq.setCode(req.getParameter("code"));
+        eq.setName(name.trim());
+        eq.setCode(code.trim());
         eq.setType(req.getParameter("type"));
-        eq.setStock(Integer.parseInt(req.getParameter("stock")));
+        eq.setStock(stock);
         eq.setStatus(req.getParameter("status"));
         eq.setDescription(req.getParameter("description"));
 
