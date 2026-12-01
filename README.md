@@ -6,11 +6,11 @@
 
 | 分类 | 技术 |
 |------|------|
-| 后端 | Jakarta Servlet 6.1、JSP、JSTL 3.0、原生 JDBC |
-| 数据库 | MySQL 8.x / 9.x |
-| 构建工具 | Maven（Maven Wrapper） |
+| 后端 | JavaEE8：`javax.servlet-api 4.0.1`、JSP 2.3.3、JSTL 1.2、原生 JDBC |
+| 数据库 | MySQL 8.x / 9.x（驱动 `com.mysql:mysql-connector-j 8.4.0` 兼容 MySQL 9） |
+| 构建工具 | Maven（Maven Wrapper，编译目标 JDK 11） |
 | 打包方式 | WAR |
-| 服务器 | Tomcat 11（或其他兼容 Jakarta EE 11 的 Servlet 容器） |
+| 服务器 | Tomcat 9.x（兼容 JavaEE8 / Servlet 4.0） |
 
 ## 功能说明
 
@@ -47,10 +47,10 @@ equipment-borrow/
 
 ## 环境要求
 
-- JDK 21+
+- JDK 11+（推荐 11 或 17，JDK 21 也可运行，pom.xml 编译目标为 11）
 - Maven 3.6+（项目自带 Maven Wrapper，无需单独安装）
 - MySQL 8.0 / 9.x
-- Tomcat 11.x
+- Tomcat 9.x
 
 ## 部署步骤（IDEA + Tomcat）
 
