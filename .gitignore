@@ -5,6 +5,11 @@ target/
 .kotlin
 .tmp/
 
+### Node.js (docx 生成工具) ###
+node_modules/
+package.json
+package-lock.json
+
 ### IntelliJ IDEA ###
 .idea/modules.xml
 .idea/jarRepositories.xml
