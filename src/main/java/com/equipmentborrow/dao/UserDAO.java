@@ -11,8 +11,6 @@ import java.sql.Timestamp;
 
 /**
  * 用户数据访问层，负责 user 表的增删改查。
- *
- * @since v1.0
  */
 public class UserDAO {
 

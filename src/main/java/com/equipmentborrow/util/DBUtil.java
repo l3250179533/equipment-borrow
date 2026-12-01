@@ -44,7 +44,7 @@ public class DBUtil {
      * 获取数据库连接。
      */
     public static Connection getConnection() throws SQLException {
-        Connection conn = DriverManager.getConnection(url, username, password); // 简易项目每次新建连接
+        Connection conn = DriverManager.getConnection(url, username, password);
         try (Statement stmt = conn.createStatement()) {
             stmt.execute("SET NAMES utf8mb4");
         }
