@@ -1,0 +1,19 @@
+# 统一行尾为 LF，避免跨平台差异
+* text=auto eol=lf
+
+# Maven / Java 文件强制 LF
+*.java text eol=lf
+*.xml text eol=lf
+*.properties text eol=lf
+*.sql text eol=lf
+*.jsp text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+
+# 二进制文件
+*.jar binary
+*.class binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
