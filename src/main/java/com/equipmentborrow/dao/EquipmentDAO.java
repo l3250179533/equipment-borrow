@@ -41,6 +41,29 @@ public class EquipmentDAO {
     }
 
     /**
+     * 统计状态为 AVAILABLE 且库存 > 0 的设备数量（学生首页展示用）。
+     */
+    public int countAvailable() {
+        String sql = "SELECT COUNT(*) FROM equipment WHERE status = 'AVAILABLE' AND stock > 0";
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DBUtil.getConnection();
+            ps = conn.prepareStatement(sql);
+            rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            DBUtil.close(rs, ps, conn);
+        }
+        return 0;
+    }
+
+    /**
      * 根据状态查询设备。
      */
     public List<Equipment> findByStatus(String status) {
