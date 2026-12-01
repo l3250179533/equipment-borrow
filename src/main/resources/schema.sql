@@ -1,7 +1,16 @@
 -- ============================================================
 -- 校园实验室设备借用管理系统 - 数据库建表脚本
--- 数据库：MySQL 8.x
+-- 数据库：MySQL 8.x / 9.x
 -- 字符集：utf8mb4
+--
+-- 表关系：
+--   user (1) ──── (N) borrow (N) ──── (1) equipment
+--
+-- 状态值速查：
+--   user.role        : student（学生） / admin（管理员）
+--   equipment.status : AVAILABLE（可借用）/ BORROWED（已借出）/ REPAIR（维修中）
+--   borrow.status    : PENDING（待审核）/ APPROVED（已通过）/ REJECTED（已拒绝）
+--                      RETURNED（已归还）/ OVERDUE（逾期）
 -- ============================================================
 
 -- 创建数据库（如果不存在）
