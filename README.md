@@ -45,6 +45,13 @@ equipment-borrow/
     └── admin/       # 管理员端页面
 ```
 
+## 部署
+
+完整的脱离 IDE 部署步骤（环境前提、构建、数据库初始化、独立 Tomcat 启动、验证、故障分支、内网穿透）见 **[DEPLOY.md](DEPLOY.md)**。
+
+- 健康检查：`http://localhost:8080/equipment-borrow/health`
+- 容器方案（备选）：`Dockerfile` + `docker-compose.yml`
+
 ## 环境要求
 
 - JDK 11+（推荐 11 或 17，JDK 21 也可运行，pom.xml 编译目标为 11）
@@ -118,3 +125,11 @@ http://localhost:8080/equipment_borrow/login
 - `borrow`：借用记录表（含借用时间、预计归还、实际归还、审核状态）
 
 详细字段见 `src/main/resources/schema.sql`。
+
+## 配对部署验证
+
+本项目已由 **杨广柱（24110741041，仓库 https://github.com/Y2827/ubiquitou-spork）** 在 **Windows 11 + JDK 21 + Maven 3.9 + Tomcat 9（8080 端口独立实例）+ MySQL 9.x** 环境中，依据本仓库 `DEPLOY.md` 独立完成部署验证：构建成功、数据库导入成功、登录与学生借用流程可用、`/health` 返回 `db: UP`。
+
+- 部署环境与对方项目完全隔离（对方项目为 Struts/Jakarta EE，运行在独立 Tomcat 10.1 / 8081 端口）。
+- 部署过程中补充的文档缺口：数据库导入需指定 `--default-character-set=utf8mb4`、访问路径由 WAR 的 `finalName` 决定，均已写入 `DEPLOY.md` 第 3、6、7 节。
+- 对应实验记录：课程实验六（我部署对方项目）、实验七（对方部署我的项目）。

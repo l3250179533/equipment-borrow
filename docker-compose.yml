@@ -1,0 +1,33 @@
+# 一键启动：MySQL 8 + 应用（Tomcat 9 + JDK 11）
+# 使用前先执行：mvn clean package -DskipTests
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: eb-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      MYSQL_DATABASE: "equipment_borrow"
+      TZ: "Asia/Shanghai"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./src/main/resources/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p123456"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    container_name: eb-app
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: "jdbc:mysql://mysql:3306/equipment_borrow?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8&allowPublicKeyRetrieval=true"
+      DB_USER: "root"
+      DB_PASSWORD: "123456"
+    depends_on:
+      mysql:
+        condition: service_healthy
