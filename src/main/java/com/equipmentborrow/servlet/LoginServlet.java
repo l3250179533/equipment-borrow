@@ -35,6 +35,8 @@ public class LoginServlet extends HttpServlet {
         User user = userDAO.findByUsername(username);
 
         if (user == null || !user.getPassword().equals(password)) {
+            // 登录失败，记录方便排查（仅记录用户名，不记录密码）
+            System.out.println("[Login] 登录失败，用户名：" + username);
             req.setAttribute("error", "用户名或密码错误");
             req.getRequestDispatcher("/login.jsp").forward(req, resp);
             return;
